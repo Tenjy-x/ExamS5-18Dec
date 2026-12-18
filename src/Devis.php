@@ -22,22 +22,24 @@ final class Devis {
         $remise = self::remise($sousTotal, $longue, $fidelite);
         $net = $sousTotal - $remise['montant'];
         $taxe = self::taxe($adultes, $nbNuits);
+        $acompte = self::acompte($net, $taxe);
 
         $lignes = [
             ['Nuits', (string) $nbNuits],
             ['Sous-total', $sousTotal],
-            [$longue > 0 ? "Remise (longue duree $longue %)" : 'Remise', $longue > 0 ? $montant : 'aucune'],
-            $remise['ligne'],
+            [$longue > 0 ? "Remise (longue duree $longue %)" : 'Remise', $longue > 0 ? $remise['montant'] : 'aucune'],
             ['Net', $net],
             ['Taxe de séjour', $taxe],
-            ['Total', $net + $taxe]
+            ['Total', $net + $taxe],
+            ['Acompte verse en ligne', $acompte]
         ];
 
         return [
             'lignes' => $lignes,
             'detail' => $detail,
             'net' => $net,
-            'taxe' => $taxe
+            'taxe' => $taxe,
+            'acompte' => $acompte,
         ];
     }
     
@@ -89,5 +91,12 @@ final class Devis {
 
     public static function taxe(int $adultes, int $nbNuits): int {
         return 2000 * $adultes * min($nbNuits, 7);
+    }
+
+    public static function acompte(int $net, int $taxe) : int{
+        if (Dates::ecartJours($jour, $arrivee) < 7) {
+            return $net;
+        }
+        return min($net, intdiv($net * 30 + 99999, 100000) * 1000);
     }
 }
