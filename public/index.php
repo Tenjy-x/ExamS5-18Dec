@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 use Bungalows\Annulation;
 
 
@@ -100,7 +101,7 @@ Flight::route('POST /devis', function () {
             );
             page([
                 'saisie' => $demande,
-                'resultat' => $devis + ['reservable' => false],
+                'resultat' => $devis + ['reservable' => true],
             ]);
         }
     });
@@ -122,4 +123,22 @@ Flight::route('POST /annuler/@id', function (string $id) {
         . "remboursement : {$resultat['remboursement']} Ar, reste dû : {$resultat['reste']} Ar."]]);
 });
 
+Flight::route('POST /reserver', function (){
+    $demande = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    try {
+        Reservation::reserver($db, $demande, $jour);
+        page([
+            'saisie' => $demande,
+            'message' => ['type' => 'ok', 'texte' => 'Reservation enregistree, acompte verse.'],
+        ]);
+    } catch (Throwable $e) {
+        page([
+            'saisie' => $demande,
+            'resultat' => ['erreurs' => [$e->getMessage()]],
+        ]);
+    }
+});
 Flight::start();
