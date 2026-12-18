@@ -16,14 +16,14 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N°  | Heure       | Outil et modèle | Demande (résumé en une phrase)           | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
-| --- | ----------- | --------------- | ---------------------------------------- | ------------------------------------- | ----------------- | ------------------------------------------- | -------------- |
-| 0   | 18/12 12:07 | Claude OPUS     | Fonction Validation::verifier (R1, R3, R4) | gardée                              | aucune            | Ylang 2/1 : « Capacité dépassée : 3 places pour 2. » ; Vanille 0/1 : refus adulte | `69dc1c5`      |
-| 1   | 18/12 14:12 | Claude OPUS     | Fonctions Tarif : coefSaison (R5), estWeekEnd, prixNuit, detail, sousTotal, aHauteSaison (R6) | gardée | aucune | Vanille 4/02 : 180 000 ; 5/02 : 216 000 ; 16/07 : 324 000 ; sous-total A : 612 000 | `ea373d3`      |
-| 2   | 18/12 15:45 | Claude OPUS     | Fonctions Annulation : pourcentage et calculer (R13) | gardée | aucune | Rakoto 27/12, 03/01, 05/01 : 0 % / 30 % / 70 %, remboursement 137 000 / 200 / 0 | `e09a8b3` |
-| 3   | 18/12 15:50 | Claude OPUS     | Fonction Annulation::annuler et route POST /annuler/@id | gardée | aucune | Rakoto annulé le 03/01 : 30 % ; refus « déjà annulée », « inconnue », « séjour terminé » | `e18717d` |
-| 4   | 18/12 15:55 | Claude OPUS     | Explication de R14 (facteur $f qui double les seuils) | modifiée | Code écrit moi-même à partir de l'explication | Vanille août : 28 j → 0 %, 13 j → 70 %, 3 j → 100 % ; 14/07 vs 15/07 : 30 % / 70 % | `3ee02f6` |
-| 5   |             |                 |                                          |                                       |                   |                                             |                |
+| N°  | Heure       | Outil et modèle | Demande (résumé en une phrase)                                                                | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture)                                              | Hash du commit |
+| --- | ----------- | --------------- | --------------------------------------------------------------------------------------------- | ------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------- | -------------- |
+| 0   | 18/12 12:07 | Claude OPUS     | Fonction Validation::verifier (R1, R3, R4)                                                    | gardée                                | aucune            | Ylang 2/1 : « Capacité dépassée : 3 places pour 2. » ; Vanille 0/1 : refus adulte        | `69dc1c5`      |
+| 1   | 18/12 14:12 | Claude OPUS     | Fonctions Tarif : coefSaison (R5), estWeekEnd, prixNuit, detail, sousTotal, aHauteSaison (R6) | gardée                                | aucune            | Vanille 4/02 : 180 000 ; 5/02 : 216 000 ; 16/07 : 324 000 ; sous-total A : 612 000       | `ea373d3`      |
+| 2   | 18/12 15:45 | Claude OPUS     | Fonctions Annulation : pourcentage et calculer (R13)                                          | gardée                                | aucune            | Rakoto 27/12, 03/01, 05/01 : 0 % / 30 % / 70 %, remboursement 137 000 / 200 / 0          | `e09a8b3`      |
+| 3   | 18/12 15:50 | Claude OPUS     | Fonction Annulation::annuler et route POST /annuler/@id                                       | gardée                                | aucune            | Rakoto annulé le 03/01 : 30 % ; refus « déjà annulée », « inconnue », « séjour terminé » | `e18717d`      |
+| 4   |             |                 |                                                                                               |                                       |                   |                                                                                          | `3ee02f6`      |
+|     |             |                 |                                                                                               |                                       |                   |                                                                                          |                |
 
 ## Bilan personnel (trois à cinq lignes)
 
