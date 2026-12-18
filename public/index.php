@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Validation;
+
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -56,5 +58,33 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+
+// POST /devis : contrôle la demande, puis affiche les refus ou « demande acceptable »
+Flight::route('POST /devis', function () {
+    $demande = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    // Le bungalow choisi (null s'il n'existe pas)
+    $requete = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $requete->execute([$demande['id_bungalow']]);
+    $bungalow = $requete->fetch();
+    if ($bungalow === false) {
+        $bungalow = null;
+    }
+
+    // Niveau 1 : validation (A). B ajoutera la disponibilité ici.
+    $erreurs = Validation::verifier($demande, $bungalow, $jour);
+
+    if (count($erreurs) > 0) {
+        page(['saisie' => $demande, 'resultat' => ['erreurs' => $erreurs]]);
+    } else {
+        page(['saisie' => $demande, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
+    }
+});
+
+// À AJOUTER PLUS TARD :
+//   POST /reserver       enregistre la réservation (niveau 3)
+//   POST /annuler/@id    annule une réservation (niveau 3)
 
 Flight::start();
