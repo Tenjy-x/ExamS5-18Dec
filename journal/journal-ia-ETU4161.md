@@ -18,7 +18,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | 11:45 | opencode, Big Pickel | Condition de chevauchement de deux périodes | gardee |  |Bungalow indisponible sur ces nuits.| `` |
+| 0 | 11:45 | opencode, Big Pickel | Condition de chevauchement de deux périodes | gardee |  |Bungalow indisponible sur ces nuits.| `f0eb3e2 ` |
 | 1 | | | | | | | |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
