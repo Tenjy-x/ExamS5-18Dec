@@ -164,12 +164,12 @@ Les seuils en jours de la colonne « haute saison » sont ceux écrits entre par
 
 Avant de coder, complétez ce tableau à la main :
 
-| Période 1 | Période 2 | Chevauchement ? |
-|---|---|---|
-| 10 → 14 janvier | 14 → 16 janvier | |
-| 10 → 14 janvier | 13 → 15 janvier | |
-| 10 → 20 janvier | 12 → 13 janvier | |
-| 10 → 12 janvier | 10 → 12 janvier | |
+| Période 1       | Période 2       | Chevauchement ? |
+| --------------- | --------------- | --------------- |
+| 10 → 14 janvier | 14 → 16 janvier | non             |
+| 10 → 14 janvier | 13 → 15 janvier | oui             |
+| 10 → 20 janvier | 12 → 13 janvier | oui             |
+| 10 → 12 janvier | 10 → 12 janvier |                 |
 
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
 
@@ -237,7 +237,7 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 
 **Séjour minimal** (Vanille, inconnu) : 24 → 27 décembre 2027 : refus (5 nuits minimum) ; 14 → 16 juillet 2027 : refus (3 nuits minimum, la nuit du 15 est de haute saison) ; 20 → 23 décembre 2027 : accepté.
 
-**Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).
+	**Question 3.** Dans l'exemple C, la remise de fidélité est écartée. Dans l'exemple E, elle n'existe pas du tout. Expliquez la différence entre « non cumulable » (R10) et « non applicable » (R9).
 
 **Question 4.** Dans l'exemple F, la taxe est de 28 000 Ar pour 14 nuits. Pourquoi ?
 
