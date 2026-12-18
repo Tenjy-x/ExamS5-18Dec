@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -108,4 +109,22 @@ Flight::route('POST /devis', function () {
 //   POST /reserver       enregistre la réservation (niveau 3)
 //   POST /annuler/@id    annule une réservation (niveau 3)
 
+Flight::route('POST /reserver', function (){
+    $demande = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    try {
+        Reservation::reserver($db, $demande, $jour);
+        page([
+            'saisie' => $demande,
+            'message' => ['type' => 'ok', 'texte' => 'Reservation enregistree, acompte verse.'],
+        ]);
+    } catch (Throwable $e) {
+        page([
+            'saisie' => $demande,
+            'resultat' => ['erreurs' => [$e->getMessage()]],
+        ]);
+    }
+});
 Flight::start();

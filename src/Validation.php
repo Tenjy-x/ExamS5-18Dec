@@ -36,6 +36,11 @@ final class Validation
             $erreurs[] = "Un séjour dure 30 nuits au plus (ici $nuits).";
         }
 
+        $minimum = self::nuitsMinimales($demande['arrivee'], $demande['depart']);
+        if ($nuits < $minimum) {
+            $erreurs[] = "Séjour trop court : $minimum nuits minimum (ici $nuits).";
+        }
+
         // R4 : au moins un adulte
         if ($demande['adultes'] < 1) {
             $erreurs[] = 'Il faut au moins un adulte.';
@@ -51,5 +56,22 @@ final class Validation
         }
 
         return $erreurs;
+    }
+
+    private static function nuitsMinimales(string $arrivee, string $depart): int
+    {
+        $liste = Dates::nuits($arrivee, $depart);
+        foreach ($liste as $nuit) {
+            $md = substr($nuit, 5);
+            if ($md >= '12-24' || $md <= '01-01') {
+                return 5;
+            }
+        }
+        foreach ($liste as $nuit) {
+            if (Tarif::coefSaison($nuit) === 150) {
+                return 3;
+            }
+        }
+        return 1;
     }
 }
