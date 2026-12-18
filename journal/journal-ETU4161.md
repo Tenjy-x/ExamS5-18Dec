@@ -35,9 +35,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `f0eb3e2` | La disponibilité était contrôlée même quand la demande était invalide : le 30 février et les 31 nuits affichaient 2 refus | `d5645bc` |
+| 2 | `69dc1c5` | La route `POST /devis` s'arrêtait à « Demande acceptable » : le calcul R8 à R12 n'était jamais appelé, donc aucune ligne de devis ne s'affichait | `878efc7` |
+| 3 | `e18717d` | Dans `Annulation::pourcentage`, les seuils étaient les mêmes en haute saison : une arrivée le 15 juillet annulée à 13 jours prenait 30 % au lieu de 70 % | `3ee02f6` |
 
 ## Étiquettes de fin de niveau posées par moi
 
@@ -45,4 +45,4 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|
 | 1 | `niveau-1` |`d5645bc`|
 | 2 | `niveau-2` |`6eb8ce2`|
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` |`84dc875` |
