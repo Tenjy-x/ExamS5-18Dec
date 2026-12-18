@@ -18,8 +18,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N°  | Heure       | Outil et modèle | Demande (résumé en une phrase)           | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 | --- | ----------- | --------------- | ---------------------------------------- | ------------------------------------- | ----------------- | ------------------------------------------- | -------------- |
-| 0   | 18/12 12:07 | Claude OPUS     | Fonction de validation                   | gardée                                | `                 | - Capacité dépassée : 3 places pour 2.      | `69dc1c5`      |
-| 1   | 18/12 14:12 | Claude OPUS     | Fonction pour prix Nuit et estWeekEnd... | gardée                                |                   |                                             |                |
+| 0   | 18/12 12:07 | Claude OPUS     | Fonction Validation::verifier (R1, R3, R4) | gardée                              | aucune            | Ylang 2/1 : « Capacité dépassée : 3 places pour 2. » ; Vanille 0/1 : refus adulte | `69dc1c5`      |
+| 1   | 18/12 14:12 | Claude OPUS     | Fonctions Tarif : coefSaison (R5), estWeekEnd, prixNuit, detail, sousTotal, aHauteSaison (R6) | gardée | aucune | Vanille 4/02 : 180 000 ; 5/02 : 216 000 ; 16/07 : 324 000 ; sous-total A : 612 000 | `ea373d3`      |
 | 2   |             |                 |                                          |                                       |                   |                                             |                |
 | 3   |             |                 |                                          |                                       |                   |                                             |                |
 

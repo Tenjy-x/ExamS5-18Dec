@@ -223,17 +223,17 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 
 **Prix d'une nuit** (Vanille, 180 000 Ar) : jeudi 4 février 2027 : 180 000 ; vendredi 5 février 2027 : 216 000 ; vendredi 16 juillet 2027 : 324 000.
 
-| | Bungalow, séjour, client | Nuits | Sous-total | Remise | Net | Taxe | Acompte |
-|---|---|---|---|---|---|---|---|
-| A | Vanille, 4 → 7 février 2027, inconnu | 3 | 612 000 | aucune | 612 000 | 12 000 | 184 000 |
-| B | Vanille, 8 → 15 février 2027, inconnu | 7 | 1 332 000 | longue durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
-| C | idem B, `faly@exemple.mg` (8 % possible) | 7 | 1 332 000 | longue durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
-| D | Vanille, 8 → 13 février 2027, `faly@exemple.mg`, 3 adultes + 1 enfant | 5 | 936 000 | fidélité 8 % : 74 880 | 861 120 | 30 000 | 259 000 |
-| D2 | Vanille, 8 → 13 février 2027, `rakoto@exemple.mg` | 5 | 936 000 | fidélité 5 % : 46 800 | 889 200 | 20 000 | 267 000 |
-| E | Vanille, 13 → 18 juillet 2027, `faly@exemple.mg` | 5 | 1 350 000 | aucune (haute saison) | 1 350 000 | 20 000 | 405 000 |
-| F | Baobab, 1er → 15 mars 2027, inconnu | 14 | 3 700 000 | longue durée 15 % : 555 000 | 3 145 000 | 28 000 | 944 000 |
-| G | Baobab, 1er → 11 mars 2027, inconnu, **date du jour 2027-02-26** | 10 | 2 600 000 | longue durée 10 % : 260 000 | 2 340 000 | 28 000 | 2 340 000 (net entier, arrivée dans moins de 7 jours) |
-| H | Vanille, 28 décembre 2027 → 3 janvier 2028, inconnu, 2 adultes + 2 enfants | 6 | 1 728 000 | aucune | 1 728 000 | 24 000 | 519 000 |
+|     | Bungalow, séjour, client                                                   | Nuits | Sous-total | Remise                      | Net       | Taxe   | Acompte                                               |
+| --- | -------------------------------------------------------------------------- | ----- | ---------- | --------------------------- | --------- | ------ | ----------------------------------------------------- |
+| A   | Vanille, 4 → 7 février 2027, inconnu                                       | 3     | 612 000    | aucune                      | 612 000   | 12 000 | 184 000                                               |
+| B   | Vanille, 8 → 15 février 2027, inconnu                                      | 7     | 1 332 000  | longue durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000                                               |
+| C   | idem B, `faly@exemple.mg` (8 % possible)                                   | 7     | 1 332 000  | longue durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000                                               |
+| D   | Vanille, 8 → 13 février 2027, `faly@exemple.mg`, 3 adultes + 1 enfant      | 5     | 936 000    | fidélité 8 % : 74 880       | 861 120   | 30 000 | 259 000                                               |
+| D2  | Vanille, 8 → 13 février 2027, `rakoto@exemple.mg`                          | 5     | 936 000    | fidélité 5 % : 46 800       | 889 200   | 20 000 | 267 000                                               |
+| E   | Vanille, 13 → 18 juillet 2027, `faly@exemple.mg`                           | 5     | 1 350 000  | aucune (haute saison)       | 1 350 000 | 20 000 | 405 000                                               |
+| F   | Baobab, 1er → 15 mars 2027, inconnu                                        | 14    | 3 700 000  | longue durée 15 % : 555 000 | 3 145 000 | 28 000 | 944 000                                               |
+| G   | Baobab, 1er → 11 mars 2027, inconnu, **date du jour 2027-02-26**           | 10    | 2 600 000  | longue durée 10 % : 260 000 | 2 340 000 | 28 000 | 2 340 000 (net entier, arrivée dans moins de 7 jours) |
+| H   | Vanille, 28 décembre 2027 → 3 janvier 2028, inconnu, 2 adultes + 2 enfants | 6     | 1 728 000  | aucune                      | 1 728 000 | 24 000 | 519 000                                               |
 
 **Séjour minimal** (Vanille, inconnu) : 24 → 27 décembre 2027 : refus (5 nuits minimum) ; 14 → 16 juillet 2027 : refus (3 nuits minimum, la nuit du 15 est de haute saison) ; 20 → 23 décembre 2027 : accepté.
 
