@@ -15,19 +15,19 @@ final class Devis {
             $detail[] = [$nuit, Tarif::prixNuit($prixBase, $nuit)];
         } 
 
-        $sousTotal = self::sousTotal($detail);
+        $sousTotal = array_sum(array_column($detail, 1));
         $nbNuits = count($nuits);
         $longue = self::remiseLongueDuree($nbNuits);
         $fidelite = self::remiseFidelite($db, $email, $jour, $nuits);
         $remise = self::remise($sousTotal, $longue, $fidelite);
         $net = $sousTotal - $remise['montant'];
         $taxe = self::taxe($adultes, $nbNuits);
-        $acompte = self::acompte($net, $taxe);
+        $acompte = self::acompte($net, $arrivee, $jour);
 
         $lignes = [
             ['Nuits', (string) $nbNuits],
             ['Sous-total', $sousTotal],
-            [$longue > 0 ? "Remise (longue duree $longue %)" : 'Remise', $longue > 0 ? $remise['montant'] : 'aucune'],
+            $remise['ligne'],
             ['Net', $net],
             ['Taxe de séjour', $taxe],
             ['Total', $net + $taxe],
@@ -39,7 +39,7 @@ final class Devis {
             'detail' => $detail,
             'net' => $net,
             'taxe' => $taxe,
-            'acompte' => $acompte,
+            'acompte' => $acompte
         ];
     }
     
@@ -54,7 +54,7 @@ final class Devis {
     }
 
     public static function nbSejoursTermines(PDO $db, string $email, string $jour): int{
-        $st = $db->prepare('SELECT COUNT(*) FROM reservation WHERE statut = \'CONFIRMEE\' AND depart <= : jour AND LOWER(TRIM(email)) = LOWER(TRIM(:email))');
+        $st = $db->prepare('SELECT COUNT(*) FROM reservation WHERE statut = \'CONFIRMEE\' AND depart <= :jour AND LOWER(TRIM(email)) = LOWER(TRIM(:email))');
         $st->bindValue(':jour', $jour);
         $st->bindValue(':email', $email);
         $st->execute();
@@ -62,6 +62,11 @@ final class Devis {
     }
 
     public static function remiseFidelite(PDO $db, string $email, string $jour, array $nuits): int{
+        foreach ($nuits as $nuit) {
+            if (Tarif::coefSaison($nuit) === 150) {
+                return 0;
+            }
+        }
         $sejours = self::nbSejoursTermines($db, $email, $jour);
         if ($sejours >= 5 ) {
             return 8;
@@ -93,7 +98,7 @@ final class Devis {
         return 2000 * $adultes * min($nbNuits, 7);
     }
 
-    public static function acompte(int $net, int $taxe) : int{
+    public static function acompte(int $net, string $arrivee, string $jour) : int{
         if (Dates::ecartJours($jour, $arrivee) < 7) {
             return $net;
         }
