@@ -18,9 +18,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | 18/12 12:22 | 1 | Disponibilite (R2) | `f0eb3e2 ` | Bungalow indisponible sur ces nuits.|  |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12  14:17 | 2 | Remise Longue (R8) | `2dffaf2 `| | |
+| 2 | 18/12 14:27 | 2 | Remise de fidelite (R9) | `9c9ddd8` | | |
+| 3 | 18/12 14:34 | 2 | Remise non cumule (R10) | `ac313f7` | | |
+| 4 | 18/12 14:37 | 2 | Taxe de sejour (R11) | `ca8f23f` | | |
+| 5 | 18/12 14:41 | 2 | Acompte (R12) | `95b2e43` | | |
+
 
 ## Relectures croisées
 
