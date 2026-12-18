@@ -77,9 +77,11 @@ Flight::route('POST /devis', function () {
     // Niveau 1 : validation (A). B ajoutera la disponibilité ici.
     $erreurs = Validation::verifier($demande, $bungalow, $jour);
     
-    $refus = Disponibilite::refus($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart']);
-    if ($refus !== null) {
-        $erreurs[] = $refus;
+   if (count($erreurs) === 0) {
+        $refus = Disponibilite::refus($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart']);
+        if ($refus !== null) {
+            $erreurs[] = $refus;
+        }
     }
     
     if (count($erreurs) > 0) {
