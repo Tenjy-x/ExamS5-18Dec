@@ -6,7 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Validation;
-use Bungalws\Disponibilite;
+use Bungalows\Disponibilite;
 
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -73,20 +73,21 @@ Flight::route('POST /devis', function () {
     if ($bungalow === false) {
         $bungalow = null;
     }
+    
+    // Niveau 1 : validation (A). B ajoutera la disponibilité ici.
+    $erreurs = Validation::verifier($demande, $bungalow, $jour);
+    
     $refus = Disponibilite::refus($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart']);
     if ($refus !== null) {
         $erreurs[] = $refus;
     }
-
-    // Niveau 1 : validation (A). B ajoutera la disponibilité ici.
-    $erreurs = Validation::verifier($demande, $bungalow, $jour);
-
+    
     if (count($erreurs) > 0) {
         page(['saisie' => $demande, 'resultat' => ['erreurs' => $erreurs]]);
-    } else {
-        page(['saisie' => $demande, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
-    }
-});
+        } else {
+            page(['saisie' => $demande, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
+        }   
+    });
 
 // À AJOUTER PLUS TARD :
 //   POST /reserver       enregistre la réservation (niveau 3)
