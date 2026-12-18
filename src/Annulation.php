@@ -11,14 +11,15 @@ final class Annulation
     public static function pourcentage(string $arrivee, string $jour): int
     {
         $jours = Dates::ecartJours($jour, $arrivee);   // négatif si l'arrivée est dépassée
+        $f = Tarif::coefSaison($arrivee) === 150 ? 2 : 1;
 
-        if ($jours >= 14) {
+        if ($jours >= 14 * $f) {
             return 0;
         }
-        if ($jours >= 7) {
+        if ($jours >= 7 * $f) {
             return 30;
         }
-        if ($jours >= 2) {
+        if ($jours >= 2 * $f) {
             return 70;
         }
         return 100;
