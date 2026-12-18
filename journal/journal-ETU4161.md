@@ -24,6 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 14:37 | 2 | Taxe de sejour (R11) | `ca8f23f` | F : 2 adultes, 14 nuits → 28 000 Ar (7 nuits max) ; D : 3 adultes, 5 nuits → 30 000 Ar ; H : 2 adultes + 2 enfants → 24 000 Ar. | |
 | 5 | 18/12 14:41 | 2 | Acompte (R12) | `95b2e43` | A : net 612 000 → acompte 184 000 Ar ; G : jour 2027-02-26, arrivée 2027-03-01 → net entier 2 340 000 Ar ; H : 1 728 000 → 519 000 Ar.| |
 | 6 | 18/12 15:15 | 2 | Fixer les erreurs | `878efc7` |Retour R9 en haute saison : E → aucune ; A/C/E/G conformes au TP après correction.| |
+| 7 | 18/12 16:15 | 3 | Verification disponibilite (R15) | `b4aafe1` |Le boutton de reservation et versement d'acompte afficher, apres l'action effectuer: Reservation enregistree, acompte verse, si on reserve sur la meme nuit il y a deja une erreur car le bungalow est deja reserver: Bungalow indisponible sur ces nuits.| |
+
 
 
 

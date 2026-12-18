@@ -100,7 +100,7 @@ Flight::route('POST /devis', function () {
             );
             page([
                 'saisie' => $demande,
-                'resultat' => $devis + ['reservable' => false],
+                'resultat' => $devis + ['reservable' => true],
             ]);
         }
     });

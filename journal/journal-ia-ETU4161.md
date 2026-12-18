@@ -25,6 +25,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 | 14:37 | opencode, Big Pickel | Taxe de sejour | gardee |  | F : 2 adultes, 14 nuits → 28 000 Ar (7 nuits max) ; D : 3 adultes, 5 nuits → 30 000 Ar ; H : 2 adultes + 2 enfants → 24 000 Ar. | `ca8f23f` |
 | 5 | 14:41 | opencode, Big Pickel | Acompte | gardee |  | A : net 612 000 → acompte 184 000 Ar ; G : jour 2027-02-26, arrivée 2027-03-01 → net entier 2 340 000 Ar ; H : 1 728 000 → 519 000 Ar. | `95b2e43` |
 | 6 | 15:15 | opencode, Big Pickel | Fixer les erreurs | gardee |  | Retour R9 en haute saison : E → aucune ; A/C/E/G conformes au TP après correction. | `878efc7` |
+| 7 | 16:15 | opencode, Big Pickel | Verification disponibilite (R15) | gardee |  | Le boutton de reservation et versement d'acompte afficher, apres l'action effectuer: Reservation enregistree, acompte verse, si on reserve sur la meme nuit il y a deja une erreur car le bungalow est deja reserver: Bungalow indisponible sur ces nuits. | `b4aafe1` |
 
 ## Bilan personnel (trois à cinq lignes)
 
