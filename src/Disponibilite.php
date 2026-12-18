@@ -8,7 +8,7 @@ use PDO;
 final class Disponibilite{
     public static function existe(PDO $db, int $idBungalow): bool {
         $st = $db->prepare('SELECT 1 FROM bungalow WHERE id = :id');
-        $st->bindValue(': id', $idBungalow, PDO::PARAM_INT);
+        $st->bindValue(':id', $idBungalow, PDO::PARAM_INT);
         $st->execute();
         return $st->fetchColumn() !== false;
     }

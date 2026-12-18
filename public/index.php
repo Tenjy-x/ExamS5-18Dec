@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Validation;
+use Bungalws\Disponibilite;
 
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -71,6 +72,10 @@ Flight::route('POST /devis', function () {
     $bungalow = $requete->fetch();
     if ($bungalow === false) {
         $bungalow = null;
+    }
+    $refus = Disponibilite::refus($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart']);
+    if ($refus !== null) {
+        $erreurs[] = $refus;
     }
 
     // Niveau 1 : validation (A). B ajoutera la disponibilité ici.
