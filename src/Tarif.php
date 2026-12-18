@@ -22,4 +22,10 @@ final class Tarif
         $jour = (int) Dates::lire($nuit)->format('N'); 
         return $jour === 5 || $jour === 6;
     }
+
+    public static function prixNuit(int $base, string $nuit): int
+    {
+        $weekEnd = self::estWeekEnd($nuit) ? 120 : 100;
+        return intdiv($base * self::coefSaison($nuit) * $weekEnd + 5000, 10000);
+    }
 }
