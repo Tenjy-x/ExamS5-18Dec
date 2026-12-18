@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
+use Bungalows\Devis;
 
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -87,8 +88,20 @@ Flight::route('POST /devis', function () {
     if (count($erreurs) > 0) {
         page(['saisie' => $demande, 'resultat' => ['erreurs' => $erreurs]]);
         } else {
-            page(['saisie' => $demande, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
-        }   
+            $devis = Devis::calculer(
+                $db,
+                (int) $bungalow['prix_base'],
+                $demande['arrivee'],
+                $demande['depart'],
+                $demande['adultes'],
+                $demande['email'],
+                $jour
+            );
+            page([
+                'saisie' => $demande,
+                'resultat' => $devis + ['reservable' => false],
+            ]);
+        }
     });
 
 // À AJOUTER PLUS TARD :
