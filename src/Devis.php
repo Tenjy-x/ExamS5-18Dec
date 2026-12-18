@@ -21,18 +21,23 @@ final class Devis {
         $fidelite = self::remiseFidelite($db, $email, $jour, $nuits);
         $remise = self::remise($sousTotal, $longue, $fidelite);
         $net = $sousTotal - $remise['montant'];
+        $taxe = self::taxe($adultes, $nbNuits);
 
         $lignes = [
             ['Nuits', (string) $nbNuits],
             ['Sous-total', $sousTotal],
             [$longue > 0 ? "Remise (longue duree $longue %)" : 'Remise', $longue > 0 ? $montant : 'aucune'],
+            $remise['ligne'],
             ['Net', $net],
+            ['Taxe de séjour', $taxe],
+            ['Total', $net + $taxe]
         ];
 
         return [
             'lignes' => $lignes,
             'detail' => $detail,
-            'net' => $net
+            'net' => $net,
+            'taxe' => $taxe
         ];
     }
     
@@ -82,4 +87,7 @@ final class Devis {
         ];
     }
 
+    public static function taxe(int $adultes, int $nbNuits): int {
+        return 2000 * $adultes * min($nbNuits, 7);
+    }
 }
