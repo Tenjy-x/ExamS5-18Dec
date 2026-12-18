@@ -16,4 +16,10 @@ final class Tarif
         }
         return 100;
     }
+
+    public static function estWeekEnd(string $nuit): bool
+    {
+        $jour = (int) Dates::lire($nuit)->format('N'); 
+        return $jour === 5 || $jour === 6;
+    }
 }
