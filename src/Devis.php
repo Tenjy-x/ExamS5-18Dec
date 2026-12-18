@@ -12,7 +12,7 @@ final class Devis {
         $nuits = Dates::nuits($arrivee, $depart);
         $detail = [];
         foreach($nuits as $nuit){
-            $detail[] = [$nuits, Tarif::prixNuit($prixBase, $nuits)];
+            $detail[] = [$nuit, Tarif::prixNuit($prixBase, $nuit)];
         } 
 
         $sousTotal = self::sousTotal($detail);
@@ -44,4 +44,25 @@ final class Devis {
         }
         return 0;
     }
+
+    public static function nbSejoursTermines(PDO $db, string $email, string $jour): int{
+        $st = $db->prepare('SELECT COUNT(*) FROM reservation WHERE statut = \'CONFIRMEE\' AND depart <= : jour AND LOWER(TRIM(email)) = LOWER(TRIM(:email))');
+        $st->bindValue(':jour', $jour);
+        $st->bindValue(':email', $email);
+        $st->execute();
+        return (int) $st->fetchColumn();
+    }
+
+    public static function remiseFidelite(PDO $db, string $email, string $jour, array $nuits): int{
+        $sejours = self::nbSejoursTermines($db, $email, $jour);
+        if ($sejours >= 5 ) {
+            return 8;
+        }
+        if ($sejours >= 2 ) {
+            return 5;
+        }
+        return 0;
+    }
+
+    
 }
