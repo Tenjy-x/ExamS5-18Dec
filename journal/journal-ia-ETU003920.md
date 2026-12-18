@@ -16,12 +16,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N°  | Heure        | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
-| --- | ------------ | --------------- | ------------------------------ | ------------------------------------- | ----------------- | ------------------------------------------- | -------------- |
-| 0   | 18/12  12:07 | Claude OPUS     | Fonction de validation         | gardée                                | `                 | - Capacité dépassée : 3 places pour 2.      | `69dc1c5`      |
-| 1   |              |                 |                                |                                       |                   |                                             |                |
-| 2   |              |                 |                                |                                       |                   |                                             |                |
-| 3   |              |                 |                                |                                       |                   |                                             |                |
+| N°  | Heure       | Outil et modèle | Demande (résumé en une phrase)           | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+| --- | ----------- | --------------- | ---------------------------------------- | ------------------------------------- | ----------------- | ------------------------------------------- | -------------- |
+| 0   | 18/12 12:07 | Claude OPUS     | Fonction de validation                   | gardée                                | `                 | - Capacité dépassée : 3 places pour 2.      | `69dc1c5`      |
+| 1   | 18/12 14:12 | Claude OPUS     | Fonction pour prix Nuit et estWeekEnd... | gardée                                |                   |                                             |                |
+| 2   |             |                 |                                          |                                       |                   |                                             |                |
+| 3   |             |                 |                                          |                                       |                   |                                             |                |
 
 ## Bilan personnel (trois à cinq lignes)
 

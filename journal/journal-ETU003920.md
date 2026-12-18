@@ -13,22 +13,22 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure | Niveau | Tâche réalisée  | Hash du commit | Jeu d'essai vérifié                     | Remarque |
-| --- | ------------- | ------ | --------------- | -------------- | --------------------------------------- | -------- |
-| 0   | 18/12 12:06   | 1      | Validation (r1) | `69dc1c5`      | Ylang  : entrer 3/2 -> Capacité depassé |          |
-| 1   | 18/12 14:04   | 2      |                 |                |                                         |          |
-| 2   |               |        |                 |                |                                         |          |
-| 3   |               |        |                 |                |                                         |          |
+| N°  | Date et heure | Niveau | Tâche réalisée                      | Hash du commit | Jeu d'essai vérifié                    | Remarque |
+| --- | ------------- | ------ | ----------------------------------- | -------------- | -------------------------------------- | -------- |
+| 0   | 18/12 12:06   | 1      | Validation et controle (r1 , r3,r4) | `69dc1c5`      | Ylang : entrer 3/2 -> Capacité depassé |          |
+| 1   | 18/12 14:01   | 2      | Fonction prixNuit(r6)               | `ca9d7e9`      |                                        |          |
+| 2   | 18/12 14:07   | 2      | Fonction estWeekend...              | `3fe73e3`      |                                        |          |
+| 3   |               |        |                                     |                |                                        |          |
 
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| ------ | --------- | ------------------------ | ------------------- |
+| 1      |           |                          |                     |
+| 2      |           |                          |                     |
+| 3      |           |                          |                     |
 
 ## Étiquettes de fin de niveau posées par moi
 
