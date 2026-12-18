@@ -27,4 +27,33 @@ final class Tarif
         $weekEnd = self::estWeekEnd($nuit) ? 120 : 100;
         return intdiv($base * self::coefSaison($nuit) * $weekEnd + 5000, 10000);
     }
+
+        public static function detail(int $base, string $arrivee, string $depart): array
+    {
+        $detail = [];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $detail[] = [$nuit, self::prixNuit($base, $nuit)];
+        }
+        return $detail;
+    }
+
+     /** Somme des prix des nuits. */
+    public static function sousTotal(int $base, string $arrivee, string $depart): int
+    {
+        $total = 0;
+        foreach (self::detail($base, $arrivee, $depart) as [$nuit, $prix]) {
+            $total += $prix;
+        }
+        return $total;
+    }
+
+    public static function aHauteSaison(string $arrivee, string $depart): bool
+    {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if (self::coefSaison($nuit) === 150) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

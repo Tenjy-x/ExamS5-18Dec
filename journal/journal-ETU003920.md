@@ -13,12 +13,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure           | Niveau | Tâche réalisée  | Hash du commit | Jeu d'essai vérifié                     | Remarque |
-| --- | ----------------------- | ------ | --------------- | -------------- | --------------------------------------- | -------- |
-| 0   | *(exemple)* 18/12 12:06 | 1      | Validation (r1) | `69dc1c5`      | Ylang  : entrer 3/2 -> Capacité depassé |          |
-| 1   |                         |        |                 |                |                                         |          |
-| 2   |                         |        |                 |                |                                         |          |
-| 3   |                         |        |                 |                |                                         |          |
+| N°  | Date et heure | Niveau | Tâche réalisée  | Hash du commit | Jeu d'essai vérifié                     | Remarque |
+| --- | ------------- | ------ | --------------- | -------------- | --------------------------------------- | -------- |
+| 0   | 18/12 12:06   | 1      | Validation (r1) | `69dc1c5`      | Ylang  : entrer 3/2 -> Capacité depassé |          |
+| 1   | 18/12 14:04   | 2      |                 |                |                                         |          |
+| 2   |               |        |                 |                |                                         |          |
+| 3   |               |        |                 |                |                                         |          |
 
 ## Relectures croisées
 
