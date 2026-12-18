@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Annulation
 {
     /** R13 : pourcentage de pénalité selon les jours entre l'annulation et l'arrivée. */
@@ -32,5 +34,33 @@ final class Annulation
             'remboursement' => max(0, $verse - $penalite),
             'reste' => max(0, $penalite - $verse),
         ];
+    }
+
+   
+    public static function annuler(PDO $db, int $id, string $jour): array
+    {
+        $requete = $db->prepare('SELECT * FROM reservation WHERE id = ?');
+        $requete->execute([$id]);
+        $r = $requete->fetch();
+
+        if ($r === false) {
+            return ['erreur' => 'Réservation inconnue.'];
+        }
+        if ($r['statut'] === 'ANNULEE') {
+            return ['erreur' => 'Cette réservation est déjà annulée.'];
+        }
+        if ($jour >= $r['depart']) {
+            return ['erreur' => 'Séjour terminé : annulation impossible.'];
+        }
+
+        $resultat = self::calculer($r['net'], $r['verse'], $r['arrivee'], $jour);
+
+        // Suppression logique : la ligne reste, seul son statut change
+        $maj = $db->prepare("UPDATE reservation
+            SET statut = 'ANNULEE', penalite = ?, remboursement = ?, annulee_le = ?
+            WHERE id = ?");
+        $maj->execute([$resultat['penalite'], $resultat['remboursement'], $jour, $id]);
+
+        return $resultat;
     }
 }

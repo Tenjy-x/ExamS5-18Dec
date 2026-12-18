@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
 use Bungalows\Devis;
+use Bungalows\Annulation;
 
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -106,6 +107,19 @@ Flight::route('POST /devis', function () {
 
 // À AJOUTER PLUS TARD :
 //   POST /reserver       enregistre la réservation (niveau 3)
-//   POST /annuler/@id    annule une réservation (niveau 3)
+
+// POST /annuler/@id : annule une réservation (R13, R14)
+Flight::route('POST /annuler/@id', function (string $id) {
+    $resultat = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
+
+    if (isset($resultat['erreur'])) {
+        page(['message' => ['type' => 'erreur', 'texte' => $resultat['erreur']]]);
+        return;
+    }
+
+    page(['message' => ['type' => 'ok', 'texte' =>
+        "Réservation n°$id annulée. Pénalité {$resultat['pourcentage']} % : {$resultat['penalite']} Ar, "
+        . "remboursement : {$resultat['remboursement']} Ar, reste dû : {$resultat['reste']} Ar."]]);
+});
 
 Flight::start();
