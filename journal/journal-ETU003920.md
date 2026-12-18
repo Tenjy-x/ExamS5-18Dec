@@ -35,8 +35,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre                                                                                                  | Suite donnée (hash) |
 | ------ | --------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------- |
 | 1      | `f0eb3e2` | La disponibilité était contrôlée même quand la demande était invalide : le 30 février et les 31 nuits affichaient 2 refus | `d5645bc`           |
-| 2      |           |                                                                                                                           |                     |
-| 3      |           |                                                                                                                           |                     |
+| 2      | `878efc7` | Dans `Devis::remiseFidelite` tu refais la boucle sur les nuits pour voir si y a de la haute saison, alors que `Tarif::aHauteSaison` fait déjà ça, mieux vaut l'appeler pour pas avoir le même code 2 fois | |
+| 3      | `b4aafe1` | Le séjour minimal (R7) est mis dans `Validation` avec la capacité et l'adulte, donc Vanille 24 → 27/12/2027 avec 0 adulte affiche « séjour trop court » ET « il faut un adulte », alors que le sujet dit que R7 se vérifie seulement si la demande est valide. Aussi dans `/reserver` les refus sont collés en une seule ligne avec `implode` au lieu d'une liste | |
 
 ## Étiquettes de fin de niveau posées par moi
 
