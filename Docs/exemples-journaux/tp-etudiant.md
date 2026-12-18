@@ -69,11 +69,11 @@ Le dépôt étant public, ne publiez aucun mot de passe, aucune clé ni donnée 
 
 Répartissez-vous chaque niveau en deux parties indépendantes, puis relisez le code de l'autre avant de passer au niveau suivant.
 
-| Niveau | Personne A | Personne B |
-|---|---|---|
-| 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
-| 2 | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
-| 3 | Annulation (R13, R14) | Réservation sûre (R9, R15) |
+| Niveau | Personne A                                  | Personne B                        |
+| ------ | ------------------------------------------- | --------------------------------- |
+| 1      | Validation de la demande (R1, R3, R4)       | Disponibilité (R2)                |
+| 2      | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
+| 3      | Annulation (R13, R14)                       | Réservation sûre (R9, R15)        |
 
 Au niveau 2, B a besoin du prix des nuits écrit par A : convenez ensemble des noms des méthodes avant de commencer.
 
