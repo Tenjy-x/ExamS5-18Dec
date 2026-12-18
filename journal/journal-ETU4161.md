@@ -18,9 +18,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | 18/12 12:22 | 1 | Disponibilite (R2) | `f0eb3e2 ` | Bungalow indisponible sur ces nuits.|  |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12  14:17 | 2 | Remise Longue (R8) | `2dffaf2 `| A : 3 nuits → aucune ; B/C : 7 nuits → longue durée 10 % = 133 200 Ar ; F : 14 nuits → 15 % = 555 000 Ar. | |
+| 2 | 18/12 14:27 | 2 | Remise de fidelite (R9) | `9c9ddd8` | D : faly (5 séjours terminés) → fidélité 8 % = 74 880 Ar ; D2 : rakoto (2 séjours) → 5 % = 46 800 Ar ; E : haute saison → aucune. | |
+| 3 | 18/12 14:34 | 2 | Remise non cumule (R10) | `ac313f7` | 0	C : 10 % longue durée retenu contre 8 % fidélité = 133 200 Ar (pas de cumul) ; égalité 10 %/10 % → longue durée. | |
+| 4 | 18/12 14:37 | 2 | Taxe de sejour (R11) | `ca8f23f` | F : 2 adultes, 14 nuits → 28 000 Ar (7 nuits max) ; D : 3 adultes, 5 nuits → 30 000 Ar ; H : 2 adultes + 2 enfants → 24 000 Ar. | |
+| 5 | 18/12 14:41 | 2 | Acompte (R12) | `95b2e43` | A : net 612 000 → acompte 184 000 Ar ; G : jour 2027-02-26, arrivée 2027-03-01 → net entier 2 340 000 Ar ; H : 1 728 000 → 519 000 Ar.| |
+| 6 | 18/12 15:15 | 2 | Fixer les erreurs | `878efc7` |Retour R9 en haute saison : E → aucune ; A/C/E/G conformes au TP après correction.| |
+
+
 
 ## Relectures croisées
 
@@ -36,6 +41,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` |`d5645bc`|
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
