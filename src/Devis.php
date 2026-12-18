@@ -18,8 +18,9 @@ final class Devis {
         $sousTotal = self::sousTotal($detail);
         $nbNuits = count($nuits);
         $longue = self::remiseLongueDuree($nbNuits);
-        $montant = intdiv($sousTotal * $longue + 50, 100);
-        $net = $sousTotal - $montant;
+        $fidelite = self::remiseFidelite($db, $email, $jour, $nuits);
+        $remise = self::remise($sousTotal, $longue, $fidelite);
+        $net = $sousTotal - $remise['montant'];
 
         $lignes = [
             ['Nuits', (string) $nbNuits],
@@ -64,5 +65,21 @@ final class Devis {
         return 0;
     }
 
-    
+    public static function remise(int $sousTotal, int $longue, int $fidelite): array {
+        if($longue === 0 && $fidelite === 0){
+            return ['type' => 'aucune', 'pourcentage' => 0, 'montant' => 0, 'ligne' => ['Remise', 'aucune']];
+        }
+
+        $type = $longue >= $fidelite ? 'longue duree' : 'fidelite';
+        $pourcentage = $type === 'longue duree' ? $longue : $fidelite;
+        $montant = intdiv($sousTotal * $pourcentage + 50, 100);
+        
+        return [
+            'type' => $type,
+            'pourcentage' => $pourcentage,
+            'montant' => $montant,
+            'ligne' => ['Remise (' . $type . ' ' . $pourcentage . '%)', $montant]
+        ];
+    }
+
 }
